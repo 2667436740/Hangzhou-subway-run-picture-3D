@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>杭州地铁 · 3D 运营线路图</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚇</text></svg>" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./node_modules/three/build/three.module.js",
+        "three/addons/": "./node_modules/three/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- 3D 场景挂载点 -->
+  <div id="scene"></div>
+
+  <!-- 顶部标题区 -->
+  <header id="topbar">
+    <div class="brand">
+      <div class="logo">杭</div>
+      <div>
+        <h1>杭州地铁 <span class="thin">3D</span> 运营线路图</h1>
+        <p class="sub" id="stats-sub">加载中…</p>
+      </div>
+    </div>
+    <div class="top-right">
+      <div id="search-wrap">
+        <input id="search" type="text" placeholder="搜索站点,如：龙翔桥" autocomplete="off" spellcheck="false" />
+        <div id="search-drop" class="hidden"></div>
+      </div>
+      <button id="level-toggle" title="层级分类与切分">🗂 层级</button>
+    </div>
+  </header>
+
+  <!-- 线路图例 -->
+  <aside id="legend">
+    <div class="legend-head">
+      <h2>运营线路</h2>
+      <button id="legend-all" title="显示 / 隐藏全部">全部</button>
+    </div>
+    <ul id="legend-list"></ul>
+  </aside>
+
+  <!-- 层级分类与切分面板 -->
+  <aside id="level-panel" class="hidden">
+    <div class="lp-head">
+      <h2>层级 · 分类与切分</h2>
+      <button id="lp-close" title="关闭">✕</button>
+    </div>
+    <p class="lp-tip">示意分层(非真实埋深)。点击行筛选整层线路;点 ✂ 把切面窗口聚焦到该层。</p>
+    <ul id="level-list"></ul>
+    <div class="lp-section">
+      <label class="lp-label">层间分解 <b id="explode-val">3.40×</b></label>
+      <input type="range" id="explode" min="1" max="3.4" step="0.05" value="3.4" />
+    </div>
+    <div class="lp-section">
+      <label class="lp-label">高度切面 · 下界</label>
+      <input type="range" id="slice-low" min="0" max="18" step="0.2" value="0" />
+      <label class="lp-label">高度切面 · 上界</label>
+      <input type="range" id="slice-high" min="0" max="18" step="0.2" value="18" />
+      <button id="slice-reset" class="lp-btn">重置切面(全显示)</button>
+    </div>
+  </aside>
+
+  <!-- 站点信息卡 -->
+  <div id="station-card" class="hidden"></div>
+
+  <!-- 悬浮提示 -->
+  <div id="tooltip" class="hidden"></div>
+
+  <!-- 视角控制 -->
+  <div id="view-controls">
+    <button data-view="overview" class="active" title="全景">全景</button>
+    <button data-view="downtown" title="主城区">城区</button>
+    <button data-view="airport" title="机场线">机场</button>
+    <button id="btn-rotate" title="自动旋转">⟳</button>
+  </div>
+
+  <!-- 底部提示 -->
+  <footer id="hint">
+    <span>🖱 拖动旋转 · 滚轮缩放 · 悬停线路高亮 · 点击站点查看详情</span>
+    <span class="note" id="note">坐标与配色为示意图精度 · 数据截至 2025 年</span>
+  </footer>
+
+  <!-- 加载遮罩 -->
+  <div id="loading">
+    <div class="spinner"></div>
+    <p>正在构建杭州地铁三维网络…</p>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

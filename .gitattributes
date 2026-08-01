@@ -1,0 +1,8 @@
+# 统一 LF 行尾,避免 Windows CRLF 差异
+* text=auto eol=lf
+
+# 二进制/静态资源
+*.png binary
+*.jpg binary
+*.woff binary
+*.woff2 binary

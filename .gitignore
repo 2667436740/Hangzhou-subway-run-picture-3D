@@ -1,0 +1,9 @@
+node_modules/
+*.log
+.DS_Store
+Thumbs.db
+
+# 开发/测试产物(非成品截图)不入库
+shots/pillar-zoom.png
+shots/train-zoom.png
+shots/station-card.png

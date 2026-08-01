@@ -1,0 +1,30 @@
+{
+  "name": "hangzhou-subway-3d",
+  "version": "1.0.0",
+  "description": "杭州地铁 · 3D 运营线路图 —— Three.js 三维地铁网络可视化(层级分解/高度切面/列车动画)",
+  "main": "index.html",
+  "scripts": {
+    "start": "node server.mjs",
+    "shot": "node scripts/shot.mjs",
+    "verify": "node scripts/verify.mjs"
+  },
+  "keywords": [
+    "hangzhou",
+    "metro",
+    "subway",
+    "threejs",
+    "3d",
+    "data-visualization",
+    "hangzhou-metro"
+  ],
+  "author": "chenfenglei <2667436740@qq.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/2667436740/Hangzhou-subway-run-picture-3D.git"
+  },
+  "type": "module",
+  "dependencies": {
+    "three": "^0.185.1"
+  }
+}
